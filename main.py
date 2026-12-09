@@ -16,12 +16,16 @@ OUTPUT_FILENAME = "call.txt"
 
 
 def main() -> int:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, OUTPUT_FILENAME)
     with open(path, "w", encoding="utf-8") as f:
         f.write(CALL + "\n")
     os.chmod(path, 0o644)
+    with open(path, "r", encoding="utf-8") as f:
+        if f.read() != CALL + "\n":
+            print("error: call.txt does not match the call", flush=True)
+            return 1
     print(CALL)
     return 0
 
